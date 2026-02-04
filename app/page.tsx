@@ -1,65 +1,108 @@
-import Image from "next/image";
+import MetricCard from './components/MetricCard';
+import TemperatureControl from './components/TemperatureControl';
+import LightControl from './components/LightControl';
+import BlindsControl from './components/BlindsControl';
+import AccessLogCard from './components/AccessLogCard';
 
 export default function Home() {
+  // Mock data for RFID access log
+  const accessEntries = [
+    { id: '1', name: 'John Doe', location: 'Front Door', timestamp: '14:32:15', status: 'granted' as const },
+    { id: '2', name: 'Jane Smith', location: 'Garage', timestamp: '13:45:22', status: 'granted' as const },
+    { id: '3', name: 'Unknown', location: 'Back Door', timestamp: '12:18:33', status: 'denied' as const },
+    { id: '4', name: 'Alice Johnson', location: 'Front Door', timestamp: '11:05:48', status: 'granted' as const },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-[#0f1419] text-gray-200 p-6">
+      {/* Header */}
+      <header className="mb-8">
+        <h1 className="text-3xl font-bold text-cyan-400 mb-2">Smart Home Portal</h1>
+        <p className="text-gray-400">Automation & Control Center</p>
+      </header>
+
+      {/* Energy & Resource Metrics */}
+      <section className="mb-8">
+        <h2 className="text-xl font-semibold text-gray-300 mb-4">Energy & Resources</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <MetricCard 
+            title="Electricity Usage"
+            value={3.2}
+            unit="kWh"
+            icon="⚡"
+            percentage={45}
+            status="active"
+          />
+          <MetricCard 
+            title="Water Usage"
+            value={145}
+            unit="L"
+            icon="💧"
+            percentage={28}
+            status="active"
+          />
+          <MetricCard 
+            title="Solar Generation"
+            value={4.8}
+            unit="kWh"
+            icon="☀️"
+            percentage={85}
+            status="active"
+          />
+          <MetricCard 
+            title="Energy Cost Today"
+            value="$12.45"
+            icon="💰"
+            status="active"
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Climate Control */}
+      <section className="mb-8">
+        <h2 className="text-xl font-semibold text-gray-300 mb-4">Climate Control</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <TemperatureControl 
+            location="Living Room"
+            currentTemp={22.5}
+            targetTemp={23.0}
+            humidity={45}
+          />
+          <TemperatureControl 
+            location="Bedroom"
+            currentTemp={20.0}
+            targetTemp={20.5}
+            humidity={48}
+          />
+          <TemperatureControl 
+            location="Office"
+            currentTemp={21.5}
+            targetTemp={22.0}
+            humidity={42}
+          />
         </div>
-      </main>
+      </section>
+
+      {/* Lighting & Blinds */}
+      <section className="mb-8">
+        <h2 className="text-xl font-semibold text-gray-300 mb-4">Lighting & Blinds</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <LightControl room="Living Room" initialBrightness={80} isOn={true} />
+          <LightControl room="Kitchen" initialBrightness={100} isOn={true} />
+          <LightControl room="Bedroom" initialBrightness={30} isOn={false} />
+          <LightControl room="Bathroom" initialBrightness={65} isOn={true} />
+          
+          <BlindsControl location="Living Room" initialPosition={75} />
+          <BlindsControl location="Bedroom" initialPosition={0} />
+          <BlindsControl location="Office" initialPosition={50} />
+          <BlindsControl location="Kitchen" initialPosition={100} />
+        </div>
+      </section>
+
+      {/* Access Control */}
+      <section>
+        <AccessLogCard entries={accessEntries} />
+      </section>
     </div>
   );
 }
